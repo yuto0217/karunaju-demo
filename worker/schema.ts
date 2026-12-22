@@ -45,6 +45,11 @@ const statements = [
       'ロフトの付いたメゾネットや、3〜4名様のお部屋のプランです。料金は大人1名の料金で、時期によって変わります。',
       'A maisonette with a loft or a room for three or four. The price is per adult and varies by season.', 20)`,
 
+  // 2026年12月（3役のレビュー）：部屋の名前をそろえ、確かめていない料金の決まりを消した（料金は仮のまま）。宿の方が書き換えていないものだけを直す
+  `UPDATE plans SET desc_ja = 'レストランのご夕食と、焼きたてのパンのご朝食が付いたプランです。', desc_en = 'Dinner in our restaurant and breakfast with freshly baked bread.' WHERE id = 'dinner' AND desc_ja = 'レストランのご夕食と、焼きたてのパンのご朝食付きのプランです。料金は2名で1室をご利用の場合の大人1名の料金で、時期によって変わります。'`,
+  `UPDATE plans SET name_ja = '1泊2食付き（メゾネット・3〜4名様）', name_en = 'Dinner and breakfast (loft room or room for 3–4)' WHERE id = 'dinner-family' AND name_ja = '【メゾネット・グループ】1泊2食付き'`,
+  `UPDATE plans SET desc_ja = 'ロフトの付いたメゾネットや、3〜4名様で泊まれるお部屋のプランです。メゾネットをご希望の方は、ご要望の欄にお書きください。', desc_en = 'For split-level rooms with a loft and rooms for three or four. If you would like a loft room, please write it in the requests field.' WHERE id = 'dinner-family' AND desc_ja = 'ロフトの付いたメゾネットや、3〜4名様のお部屋のプランです。料金は大人1名の料金で、時期によって変わります。'`,
+
   // お知らせ（写真は下の images テーブルに保存し、image_key にそのキーを入れる）
   `CREATE TABLE IF NOT EXISTS news (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
